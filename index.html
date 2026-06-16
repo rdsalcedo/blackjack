@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link rel="stylesheet" href="css/blackjack.css">
+
+<title>Blackjack Table - Player View</title>
+
+</head>
+
+<body>
+
+<div class="table-container">
+
+    <img
+        class="logo"
+        src="https://upload.wikimedia.org/wikipedia/commons/d/d0/FlamingoLogo.svg"
+        alt="Casino Logo"
+    />
+
+    <div id="dealer-cards"></div>
+
+    <svg viewBox="0 0 1600 900">
+
+        <!-- ==================================================
+             PLAYER VIEW TABLE
+
+             Dealer is INSIDE the table.
+
+             Players are OUTSIDE the table.
+
+             Arc is the BOTTOM portion of a circle
+             (smile shape).
+
+             Approximate 110-degree spread.
+        ================================================== -->
+
+        <!-- OUTER TABLE EDGE -->
+
+        <path
+            class="table-line outer-line"
+            d="
+                M 200 300
+                Q 800 920 1400 300
+            "
+        />
+
+        <!-- INNER TABLE EDGE -->
+
+        <path
+            class="table-line inner-line"
+            d="M 260 300 Q 800 830 1340 300"
+        />
+
+        <!-- ==================================================
+             DEALER AREA
+             INSIDE THE TABLE
+        ================================================== -->
+
+        <text
+            class="table-text dealer"
+            x="800"
+            y="150">
+            DEALER
+        </text>
+
+        <defs>
+
+            <!-- Blackjack payout arc -->
+
+            <path
+                id="blackjackArc"
+                d="M 260 250 Q 800 780 1340 250"
+            />
+
+            <!-- Dealer rule arc -->
+
+            <path
+                id="dealerRuleArc"
+                d="M 260 275 Q 800 805 1340 275"
+            />
+
+            <!-- Insurance arc -->
+
+            <path
+                id="insuranceArc"
+                d="M 260 295 Q 800 825 1340 295"
+            />
+
+        </defs>
+
+        <!--
+        ==================================================
+
+        BLACKJACK PAYOUT
+
+        To change from:
+
+        BLACKJACK PAYS 6 TO 5
+
+        to
+
+        BLACKJACK PAYS 3 TO 2
+
+        simply replace the text below.
+
+        ==================================================
+        -->
+
+        <text class="table-text payout">
+            <textPath
+                href="#blackjackArc"
+                startOffset="50%"
+                text-anchor="middle">
+                BLACKJACK PAYS 6 TO 5
+            </textPath>
+        </text>
+
+        <!--
+        ==================================================
+
+        DEALER RULE
+
+        Option A:
+
+        DEALER MUST STAND ON ALL 17s
+
+        Option B:
+
+        DEALER MUST HIT SOFT 17
+
+        Replace the text below.
+
+        ==================================================
+        -->
+
+        <text class="table-text rule">
+            <textPath
+                href="#dealerRuleArc"
+                startOffset="50%"
+                text-anchor="middle">
+                DEALER MUST STAND ON ALL 17s
+            </textPath>
+        </text>
+
+        <text class="table-text insurance">
+            <textPath
+                href="#insuranceArc"
+                startOffset="50%"
+                text-anchor="middle">
+                INSURANCE PAYS 2 TO 1
+            </textPath>
+        </text>
+
+        <!-- ==================================================
+             PLAYER POSITIONS
+
+             These are OUTSIDE the table edge.
+
+             Future betting circles should be placed
+             just above these seat markers, on the felt.
+
+             The seat markers themselves sit outside
+             the table border similar to many casino
+             blackjack layouts.
+        ================================================== -->
+
+        <!-- PLAYER 1 -->
+
+        <path
+            class="player-arc"
+            d="M140 420 A55 55 0 0 0 240 420"
+        />
+
+        <text
+            class="player-label"
+            x="190"
+            y="635">
+            PLAYER 1
+        </text>
+
+        <!-- PLAYER 2 -->
+
+        <path
+            class="player-arc"
+            d="M320 550 A55 55 0 0 0 420 550"
+        />
+
+        <text
+            class="player-label"
+            x="370"
+            y="760">
+            PLAYER 2
+        </text>
+
+        <!-- PLAYER 3 -->
+
+        <path
+            class="player-arc"
+            d="M530 650 A55 55 0 0 0 630 650"
+        />
+
+        <text
+            class="player-label"
+            x="580"
+            y="850">
+            PLAYER 3
+        </text>
+
+        <!-- PLAYER 4 -->
+
+        <!--
+        <path
+            class="player-arc"
+            d="M750 850 A55 55 0 0 0 850 850"
+        />
+        -->
+        <path
+            class="player-arc"
+            d="M750 670 A55 55 0 0 0 850 670"
+        />
+
+        <text
+            class="player-label"
+            x="800"
+            y="885">
+            PLAYER 4
+        </text>
+
+        <!-- PLAYER 5 -->
+
+        <path
+            class="player-arc"
+            d="M970 650 A55 55 0 0 0 1070 650"
+        />
+
+        <text
+            class="player-label"
+            x="1020"
+            y="850">
+            PLAYER 5
+        </text>
+
+        <!-- PLAYER 6 -->
+
+        <path
+            class="player-arc"
+            d="M1180 550 A55 55 0 0 0 1280 550"
+        />
+
+        <text
+            class="player-label"
+            x="1230"
+            y="760">
+            PLAYER 6
+        </text>
+
+        <!-- PLAYER 7 -->
+
+        <path
+            class="player-arc"
+            d="M1360 420 A55 55 0 0 0 1460 420"
+        />
+
+        <text
+            class="player-label"
+            x="1410"
+            y="635">
+            PLAYER 7
+        </text>
+
+    </svg>
+
+</div>
+
+<!--
+
+FUTURE MULTIPLAYER ARCHITECTURE
+
+Recommended:
+
+Frontend:
+- Vue 3
+- TypeScript
+- Pinia
+
+Realtime:
+- WebSockets
+
+Backend:
+- Node.js
+- Fastify
+
+Future layers:
+
+1. Static SVG felt (this file)
+2. Betting circles
+3. Chip stacks
+4. Card animations
+5. Seat ownership indicators
+6. Dealer hand area
+7. Shared multiplayer state
+
+-->
+
+<script src="js/blackjack.js"></script>
+<script>
+
+const deck = shuffle(createDeck());
+
+console.log(
+    "Top four cards:",
+//    deck.slice(0,4) RDS
+    deck.slice(26,30)
+);
+
+const dealerCards =
+    document.getElementById(
+        "dealer-cards"
+    );
+
+deck
+    .slice(26,30)
+    .forEach(card => {
+
+        dealerCards.appendChild(
+            renderCard(card)
+        );
+
+    });
+
+</script>
+</body>
+</html>

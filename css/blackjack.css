@@ -1,0 +1,151 @@
+:root{
+    --felt-dark:#064d26;
+    --felt-main:#0b7138;
+    --felt-light:#0f8f48;
+
+    --gold:#d7b45a;
+    --text:#f7e8a8;
+
+    --rail:#4e2f16;
+    --rail-highlight:#7a5028;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:"Trebuchet MS", Arial, sans-serif;
+    background:#111;
+}
+
+.table-container{
+    position:relative;
+    width:100vw;
+    height:100vh;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            var(--felt-light) 0%,
+            var(--felt-main) 50%,
+            var(--felt-dark) 100%
+        );
+}
+
+/*
+======================================================
+LOGO CONFIGURATION
+
+To replace the casino logo:
+
+1. Replace the src value below.
+
+Examples:
+
+src="assets/flamingo-logo.svg"
+src="assets/harrahs-logo.png"
+src="assets/my-casino-logo.png"
+
+No other code changes are required.
+======================================================
+*/
+
+.logo{
+    position:absolute;
+
+    /* Center horizontally */
+    left:50%;
+    transform:translateX(-50%);
+
+    /* Place below the player seats */
+    bottom:10%;
+
+    width:20%;
+
+    z-index:10;
+    opacity:.95;
+    pointer-events:none;
+}
+
+svg{
+    width:100%;
+    height:100%;
+}
+
+.table-line{
+    fill:none;
+    stroke:var(--gold);
+}
+
+.outer-line{
+    stroke-width:5;
+}
+
+.inner-line{
+    stroke-width:2;
+}
+
+.player-arc{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:3;
+}
+
+.table-text{
+    fill:var(--text);
+    text-anchor:middle;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.dealer{
+    font-size:34px;
+}
+
+.payout{
+    font-size:28px;
+}
+
+.rule{
+    font-size:20px;
+}
+
+.insurance{
+    font-size:18px;
+}
+
+.player-label{
+    fill:rgba(255,255,255,.85);
+    text-anchor:middle;
+    font-size:14px;
+}
+
+#dealer-cards{
+    position:absolute;
+
+    top:18%;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    gap:12px;
+
+    z-index:20;
+}
+
+.card{
+    width:238px;
+    height:333px;
+
+    border-radius:8px;
+
+    background-repeat:no-repeat;
+}
