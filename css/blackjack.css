@@ -142,10 +142,12 @@ svg{
 }
 
 .card{
-    width:238px;
-    height:333px;
-
-    border-radius:8px;
+    border-radius:5px;
 
     background-repeat:no-repeat;
+}
+
+.card-back{
+    background-image:
+        url("assets/cards/card-back.svg");
 }

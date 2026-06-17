@@ -16,13 +16,13 @@
 
     <img
         class="logo"
-        src="https://upload.wikimedia.org/wikipedia/commons/d/d0/FlamingoLogo.svg"
+        src="assets/logos/SanRamon.svg"
         alt="Casino Logo"
     />
 
     <div id="dealer-cards"></div>
 
-    <svg viewBox="0 0 1600 900">
+    <svg id="blackjack-table" viewBox="0 0 1600 900">
 
         <!-- ==================================================
              PLAYER VIEW TABLE
@@ -166,6 +166,7 @@
              the table border similar to many casino
              blackjack layouts.
         ================================================== -->
+        <g id="betting-spots"></g>
 
         <!-- PLAYER 1 -->
 
@@ -275,6 +276,15 @@
 
 </div>
 
+<div id="seat-1-hand"></div>
+<div id="seat-2-hand"></div>
+<div id="seat-3-hand"></div>
+<div id="seat-4-hand"></div>
+<div id="seat-5-hand"></div>
+<div id="seat-6-hand"></div>
+<div id="seat-7-hand"></div>
+<div id="dealer-hand"></div>
+
 <!--
 
 FUTURE MULTIPLAYER ARCHITECTURE
@@ -307,29 +317,24 @@ Future layers:
 
 <script src="js/blackjack.js"></script>
 <script>
+const seats = [
+    { seatNumber: 1, occupied: false },
+    { seatNumber: 2, occupied: true  },
+    { seatNumber: 3, occupied: false },
+    { seatNumber: 4, occupied: true  },
+    { seatNumber: 5, occupied: false },
+    { seatNumber: 6, occupied: false },
+    { seatNumber: 7, occupied: true  }
+];
 
 const deck = shuffle(createDeck());
 
-console.log(
-    "Top four cards:",
-//    deck.slice(0,4) RDS
-    deck.slice(26,30)
-);
+const result = dealOpeningHands(deck, seats);
 
-const dealerCards =
-    document.getElementById(
-        "dealer-cards"
-    );
+console.log(result.playerHands);
+console.log(result.dealerHand);
 
-deck
-    .slice(26,30)
-    .forEach(card => {
-
-        dealerCards.appendChild(
-            renderCard(card)
-        );
-
-    });
+renderHands(seats);
 
 </script>
 </body>
